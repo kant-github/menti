@@ -1,0 +1,26 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "npx esbuild ./src/index.ts --bundle --platform=node --outdir=dist --format=cjs --loader:.ts=ts --sourcemap --minify --external:@prisma/client --external:express --external:jsonwebtoken --external:@aws-sdk/* --external:ioredis --external:ws --external:winston --external:zod --external:cookie-parser --external:cors --external:dotenv",
+    "start": "node dist/index.js",
+    "dev": "pnpm build && pnpm start",
+    "lint": "eslint './src/**/*.{ts,js}'",
+    "remove-logs": "npx ts-node src/scripts/remove-logs",
+    "format": "prettier --write './src/**/*.{ts,tsx,js,jsx,json,md}'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*"
+  },
+  "dependencies": {
+    "@repo/database": "workspace:*",
+    "@types/express": "^5.0.6",
+    "esbuild": "^0.27.2",
+    "express": "^5.2.1"
+  }
+}
